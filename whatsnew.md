@@ -1,3 +1,9 @@
+## 2.6.4
+
+### Fixes
+
+- ActionMenu and ContextMenu: `onClick` isn't called when the menu is closed by clicking its target again
+
 ## 2.6.2
 
 ### Fixes

@@ -9,13 +9,13 @@ export default function ActionMenu() {
   const byId = (id) => options.find((a) => a.id === id);
 
   const filterMenu = (option, item) => {
-      if (option.id === active[item]) {
-        option.icon = 'wxi-check';
-      } else {
-        option.icon = 'wxi-empty';
-      }
-      return true;
-    };
+    if (option.id === active[item]) {
+      option.icon = 'wxi-check';
+    } else {
+      option.icon = 'wxi-empty';
+    }
+    return true;
+  };
 
   const clicked = (ev) => {
     const { context, option } = ev;
@@ -44,7 +44,7 @@ export default function ActionMenu() {
         <React.Fragment key={i}>
           <Button onClick={(ev) => menu.current && menu.current.show(ev, i)}>
             {byId(item)?.text}
-          </Button>
+          </Button>{' '}
           &nbsp;
         </React.Fragment>
       ))}

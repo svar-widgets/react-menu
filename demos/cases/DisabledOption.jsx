@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { Button } from '@svar-ui/react-core';
 import { ContextMenu, MenuBar } from '../../src/index';
 import { getMenuBarOptions, getOptions } from '../data';
+import './DisabledOption.css';
 
 function disableEdit(options) {
   const option = options.find((o) => o.id === 'edit' || o.id === 'edit-task');
@@ -35,12 +36,14 @@ function DisabledOption() {
 
   return (
     <>
-      <MenuBar options={barOptions} onclick={clicked} />
+      <MenuBar options={barOptions} onClick={clicked} />
       <div className="demo-status">{message}</div>
 
       <div className="demo-box">
-        <ContextMenu options={options} onclick={clicked} at="point">
-          <div className="double-box">Click me ( context menu )</div>
+        <ContextMenu options={options} onClick={clicked} at="point">
+          <div className="wx-Hv6sQbXe double-box">
+            Click me ( context menu )
+          </div>
         </ContextMenu>
       </div>
 

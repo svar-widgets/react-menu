@@ -76,6 +76,8 @@ const ActionMenu = forwardRef(function ActionMenu(props, ref) {
       // Close if the same target is clicked again
       if (parent && parent === target) {
         setParent(null);
+        // [deprecated] action will be deprecated in 3.0
+        onClick && onClick({ action: null, option: null });
         // Prevent browser context menu
         ev.preventDefault();
         return;
@@ -97,7 +99,7 @@ const ActionMenu = forwardRef(function ActionMenu(props, ref) {
       showEventRef.current = ev.nativeEvent || ev;
       ev.preventDefault();
     },
-    [parent, attrName, resolver],
+    [parent, attrName, resolver, onClick],
   );
 
   useImperativeHandle(ref, () => ({ show }), [show]);
